@@ -1,0 +1,90 @@
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+id          Int       @id @default(autoincrement())
+
+firstName     String?
+  lastName      String?
+  phoneNumber   String?
+
+  tokenVersion  Int       @default(1)
+
+email       String    @unique
+password    String
+
+profileImage String?
+
+isVerified  Boolean   @default(false)
+isActive    Boolean   @default(true)
+
+deletedAt   DateTime?
+
+roleId      Int
+role        Role      @relation(fields: [roleId], references: [id])
+
+createdAt   DateTime  @default(now())
+updatedAt   DateTime  @updatedAt
+}
+
+
+model Role {
+  id          Int               @id @default(autoincrement())
+
+  name        String            @unique
+  description String?
+
+  isSystem    Boolean           @default(false)
+
+  users       User[]
+  permissions RolePermission[]
+
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @default(now()) @updatedAt
+}
+
+
+model Permission {
+  id          Int               @id @default(autoincrement())
+  name        String            @unique
+  description String?
+
+  roles       RolePermission[]
+
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @default(now()) @updatedAt
+}
+
+
+model RolePermission {
+  id            Int         @id @default(autoincrement())
+
+  roleId        Int
+  permissionId  Int
+
+  role          Role        @relation(fields: [roleId], references: [id])
+  permission    Permission  @relation(fields: [permissionId], references: [id])
+
+  @@unique([roleId, permissionId])
+}
+
+model AirlinePartner {
+id           Int       @id @default(autoincrement())
+
+image        String
+
+displayOrder Int       @default(0)
+
+isActive     Boolean   @default(true)
+
+deletedAt    DateTime?
+
+createdAt    DateTime  @default(now())
+updatedAt    DateTime  @updatedAt
+}

@@ -3,10 +3,7 @@
   "defaultBase": "master",
   "analytics": true,
   "namedInputs": {
-    "default": [
-      "{projectRoot}/**/*",
-      "sharedGlobals"
-    ],
+    "default": ["{projectRoot}/**/*", "sharedGlobals"],
     "production": [
       "default",
       "!{projectRoot}/.eslintrc.json",
@@ -56,9 +53,7 @@
       "options": {
         "targetName": "test"
       },
-      "exclude": [
-        "apps/api-gateway-e2e/**/*"
-      ]
+      "exclude": ["apps/api-gateway-e2e/**/*", "auth-service-e2e/**/*"]
     },
     {
       "plugin": "@nx/docker",
@@ -74,9 +69,7 @@
   ],
   "targetDefaults": {
     "test": {
-      "dependsOn": [
-        "^build"
-      ]
+      "dependsOn": ["^build"]
     }
   }
 }

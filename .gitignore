@@ -44,3 +44,10 @@ Thumbs.db
 .claude/settings.local.json
 
 test-output
+
+/generated/prisma
+
+# Environment
+.env
+.env.*
+!.env.example
