@@ -75,6 +75,8 @@ getProfile(
     }),
   }),
 )
+
+@UseGuards(JwtAuthGuard)
 updateProfile(
   @Request() req: any,
   @UploadedFile()

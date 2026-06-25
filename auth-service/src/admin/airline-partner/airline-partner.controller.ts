@@ -5,10 +5,14 @@ import {
   Body,
   UploadedFile,
   UseInterceptors,
+  
 } from '@nestjs/common';
+import { UseGuards } from '@nestjs/common';
+import { JwtAuthGuard } from '../../auth/jwt-auth.guard';
 import { Param , Put} from '@nestjs/common';
 import { Delete } from '@nestjs/common';
 import { Patch } from '@nestjs/common';
+
 
 
 
@@ -17,11 +21,14 @@ import { diskStorage } from 'multer';
 
 import { AirlinePartnerService } from './airline-partner.service';
 
+@UseGuards(JwtAuthGuard)
 @Controller('admin/airline-partners')
 export class AirlinePartnerController {
   constructor(
     private readonly service: AirlinePartnerService,
   ) {}
+
+  
 
   @Post()
   @UseInterceptors(

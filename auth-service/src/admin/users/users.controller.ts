@@ -11,10 +11,16 @@ Body,
 
 import { UsersService } from './users.service';
 
+import { UseGuards } from '@nestjs/common';
+
 import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
 import { UpdateUserStatusDto } from './dto/update-user-status.dto';
+import { JwtAuthGuard } from '../../auth/jwt-auth.guard';
 
+
+
+@UseGuards(JwtAuthGuard)
 @Controller('admin/users')
 export class UsersController {
 constructor(

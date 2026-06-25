@@ -3,10 +3,13 @@ import {
   Controller,
   Post,
 } from '@nestjs/common';
+import { UseGuards } from '@nestjs/common';
 import { Get } from '@nestjs/common';
 import { AdminService } from './admin.service';
 import { CreateAdminDto } from './dto/create-admin.dto';
+import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 
+@UseGuards(JwtAuthGuard)
 @Controller('admin')
 export class AdminController {
   constructor(

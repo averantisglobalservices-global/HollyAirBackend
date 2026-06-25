@@ -5,11 +5,18 @@ Get,
 import { Param , Put} from '@nestjs/common';
 import { Delete } from '@nestjs/common';
 import { Patch } from '@nestjs/common';
+import { UseGuards } from '@nestjs/common';
 import { RolesService } from './roles.service';
 import { Post, Body } from '@nestjs/common';
 import { CreateRoleDto } from './dto/create-role.dto';
 import { UpdateRoleDto } from './dto/update-role.dto';
 import { AssignPermissionsDto } from './dto/assign-permission.dto';
+import { JwtAuthGuard } from '../../auth/jwt-auth.guard';
+
+
+
+
+@UseGuards(JwtAuthGuard)
 
 @Controller('admin/roles')
 export class RolesController {
